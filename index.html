@@ -3,77 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Game World - Play free browser games on mobile and computer.">
+<meta name="description" content="Game World - Play fun free browser games on mobile and desktop.">
 <title>GAME WORLD — Free Online Games</title>
 <style>
-:root{--bg:#090d1a;--panel:#141b30;--panel2:#1c2742;--text:#f5f7ff;--muted:#aab5d0;--a:#7c5cff;--b:#00d4ff;--line:#293653}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#20204c 0,transparent 32%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#090d1aeb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.logo{font-weight:900;letter-spacing:1px;font-size:1.25rem}.logo span{color:var(--b)}
-nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--muted);text-decoration:none}a:hover{color:white}
-main{max-width:1100px;margin:auto;padding:28px 20px 60px}
-.hero{padding:42px 26px;border:1px solid #3b3970;border-radius:24px;background:linear-gradient(120deg,#27215a,#142a48 65%,#103b4b);overflow:hidden}
-.eyebrow{color:#83eaff;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:2px}
-h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.05;margin:12px 0}.hero p{color:#d3dcf5;max-width:620px;line-height:1.6}
-.pill{display:inline-block;background:#ffffff18;border:1px solid #ffffff30;padding:8px 13px;border-radius:99px;margin:5px 5px 0 0;font-size:.85rem}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 16px}.section-head h2{margin:0;font-size:1.5rem}
-.search{width:min(100%,280px);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:white}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:99px;cursor:pointer}.filter.active{background:var(--a);border-color:var(--a);color:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}
-.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;min-height:190px;display:flex;flex-direction:column}
-.emoji{font-size:2.4rem}.tag{color:#9fddff;font-size:.78rem;margin-top:8px}.card h3{margin:7px 0}.card p{color:var(--muted);font-size:.9rem;margin:0 0 16px;line-height:1.45}
-button{font:inherit}.play,.primary{margin-top:auto;border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(90deg,var(--a),#4c8dff);color:white;font-weight:750;cursor:pointer}.play:hover,.primary:hover{filter:brightness(1.13)}
-.gamebox{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;display:none}.gamebox.show{display:block}.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.close{background:transparent;border:1px solid var(--line);color:white;padding:7px 11px;border-radius:9px;cursor:pointer}
-.game-area{padding:20px 0;text-align:center}.status{color:#c4d1ed;min-height:28px;margin:12px 0}
-.board{display:grid;grid-template-columns:repeat(3,minmax(65px,95px));gap:8px;justify-content:center}.cell{aspect-ratio:1;border:1px solid #46547a;background:#202b49;border-radius:12px;color:white;font-size:2rem;font-weight:800;cursor:pointer}
-.memory{display:grid;grid-template-columns:repeat(4,minmax(55px,75px));gap:8px;justify-content:center}.mem{aspect-ratio:1;border:1px solid #46547a;border-radius:12px;background:#27385c;color:white;font-size:1.6rem;cursor:pointer}
-.actionbtn{background:#26385c;border:1px solid #52658d;color:white;border-radius:12px;padding:14px 20px;cursor:pointer}
-input[type=number]{background:#0d1427;color:white;border:1px solid #52658d;border-radius:10px;padding:10px;width:110px}
-footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:.9rem}
-.note{color:var(--muted);font-size:.86rem;line-height:1.5}
-@media(max-width:600px){.nav{align-items:flex-start;flex-direction:column}.hero{padding:30px 20px}.section-head{align-items:flex-start;flex-direction:column}.search{width:100%}}
+:root{--bg:#070b18;--panel:#111a31;--panel2:#172442;--text:#f5f7ff;--muted:#a8b5d0;--line:#293858;--cyan:#38e5ff;--pink:#ff4f9a;--purple:#8b70ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b2250 0,transparent 32%),radial-gradient(circle at 0% 25%,#102b45 0,transparent 28%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#070b18eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:900;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple) 55%,var(--pink));color:#07101d;font-size:24px;box-shadow:0 0 24px #38e5ff55}
+nav{display:flex;gap:18px}nav a{color:var(--muted);text-decoration:none;font-size:.94rem}nav a:hover{color:var(--cyan)}
+main{max-width:1120px;margin:auto;padding:26px 18px 55px}.hero{padding:42px 28px;border:1px solid #3b5078;border-radius:25px;background:linear-gradient(120deg,#152b49dd,#281c4bdd);position:relative;overflow:hidden}
+.hero:after{content:"🎮";position:absolute;right:7%;top:10px;font-size:clamp(6rem,18vw,12rem);opacity:.12;transform:rotate(-14deg)}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.04;margin:12px 0}.gradient{background:linear-gradient(90deg,var(--cyan),#c2a4ff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#d2dcef;max-width:560px;line-height:1.7}.btn{display:inline-block;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(90deg,var(--cyan),#8c82ff);color:#07101d;font-weight:900;text-decoration:none;cursor:pointer}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 15px}.section-head h2{margin:0;font-size:1.55rem}.muted{color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:inherit}.filter{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:11px 14px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:linear-gradient(155deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:17px;min-height:205px;display:flex;flex-direction:column;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#5c80bc;box-shadow:0 12px 30px #0005}.emoji{font-size:2.7rem}.tag{color:var(--cyan);font-size:.76rem;font-weight:800;margin-top:8px}.card h3{margin:5px 0}.card p{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0 0 15px}.card button{margin-top:auto}
+.gamebox{margin-top:25px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:none}.gamebox.show{display:block}.gamebox h2{margin-top:0}.gamearea{text-align:center;padding:12px 0}.status{color:var(--cyan);min-height:28px;font-weight:700;margin:10px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(65px,90px));gap:8px;justify-content:center}.cell{height:75px;border:1px solid #52658d;border-radius:12px;background:#0b1427;color:white;font-size:2rem;font-weight:900;cursor:pointer}
+.memory{display:grid;grid-template-columns:repeat(4,minmax(55px,75px));gap:8px;justify-content:center}.memory button{height:65px;background:#202f50;border:1px solid #52658d;border-radius:12px;font-size:1.7rem;cursor:pointer}
+.action{background:#26385c;border:1px solid #52658d;color:white;border-radius:12px;padding:10px 15px;font:inherit;cursor:pointer;margin:4px}.action:hover{border-color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:25px 18px;text-align:center;color:var(--muted)}
+@media(max-width:600px){nav{gap:10px}nav a{font-size:.82rem}.hero{padding:32px 20px}.section-head{align-items:start;flex-direction:column}.card{min-height:190px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">🎮 GAME <span>WORLD</span></div><nav><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></nav></div></header>
-<main>
-<section class="hero" id="home">
- <div class="eyebrow">Your free gaming zone</div>
- <h1>Play. Enjoy.<br>Repeat.</h1>
- <p>स्वागत है GAME WORLD में! यहाँ अभी कुछ छोटे और मजेदार ब्राउज़र गेम खेलें। यह वेबसाइट मोबाइल और कंप्यूटर दोनों के लिए बनाई गई है।</p>
- <span class="pill">⚡ Free to play</span><span class="pill">📱 Mobile friendly</span><span class="pill">🕹️ No download</span>
+<header><div class="nav">
+  <div class="brand"><div class="logo">✦</div><span>GAME <span class="gradient">WORLD</span></span></div>
+  <nav><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></nav>
+</div></header>
+<main id="home">
+<section class="hero">
+  <div class="eyebrow">Your free gaming zone</div>
+  <h1>PLAY MORE.<br><span class="gradient">HAVE FUN.</span></h1>
+  <p>आपकी अपनी गेमिंग दुनिया! मोबाइल और कंप्यूटर पर मज़ेदार गेम खेलें। कोई डाउनलोड नहीं—बस गेम चुनें और खेलना शुरू करें।</p>
+  <a class="btn" href="#games">खेलना शुरू करें ↗</a>
 </section>
-<section id="games">
- <div class="section-head"><h2>🔥 सभी गेम</h2><input class="search" id="search" placeholder="गेम खोजें..." aria-label="गेम खोजें"></div>
- <div class="filters" id="filters">
-  <button class="filter active" data-cat="All">सभी</button><button class="filter" data-cat="Puzzle">Puzzle</button><button class="filter" data-cat="Arcade">Arcade</button><button class="filter" data-cat="Brain">Brain</button>
- </div>
- <div class="grid" id="gameGrid">
-  <article class="card" data-cat="Puzzle" data-name="Tic Tac Toe"><div class="emoji">⭕</div><div class="tag">PUZZLE · 2 PLAYERS</div><h3>Tic Tac Toe</h3><p>दो खिलाड़ियों का क्लासिक X और O गेम।</p><button class="play" onclick="openGame('tic')">Play Now →</button></article>
-  <article class="card" data-cat="Brain" data-name="Memory Match"><div class="emoji">🧠</div><div class="tag">BRAIN · MEMORY</div><h3>Memory Match</h3><p>एक जैसे इमोजी के जोड़े खोजें और याददाश्त आजमाएँ।</p><button class="play" onclick="openGame('memory')">Play Now →</button></article>
-  <article class="card" data-cat="Arcade" data-name="Reaction Test"><div class="emoji">⚡</div><div class="tag">ARCADE · SPEED</div><h3>Reaction Test</h3><p>हरा होने पर जल्दी से क्लिक करें। अपना रिएक्शन टाइम देखें।</p><button class="play" onclick="openGame('reaction')">Play Now →</button></article>
-  <article class="card" data-cat="Brain" data-name="Number Guess"><div class="emoji">🔢</div><div class="tag">BRAIN · NUMBER</div><h3>Number Guess</h3><p>1 से 100 के बीच छिपी संख्या का अनुमान लगाएँ।</p><button class="play" onclick="openGame('guess')">Play Now →</button></article>
- </div>
- <div class="gamebox" id="gamebox"><div class="game-top"><h2 id="gameTitle">Game</h2><button class="close" onclick="closeGame()">✕ बंद करें</button></div><div class="game-area" id="gameArea"></div></div>
-</section>
-<section id="about" style="margin-top:35px"><h2>About Game World</h2><p class="note">GAME WORLD एक शुरुआती मुफ्त गेमिंग वेबसाइट टेम्पलेट है। इसमें शामिल गेम इसी वेबसाइट के लिए बनाए गए छोटे JavaScript गेम हैं। नए गेम धीरे-धीरे जोड़े जा सकते हैं।</p></section>
+<div class="section-head" id="games"><div><div class="eyebrow">Choose your game</div><h2>🔥 Popular Games</h2></div><span class="muted">Free • Fun • Mobile friendly</span></div>
+<div class="tools">
+  <input class="search" id="search" placeholder="गेम खोजें..." aria-label="गेम खोजें">
+  <select class="filter" id="category" aria-label="श्रेणी चुनें"><option value="all">सभी गेम</option><option value="puzzle">Puzzle</option><option value="action">Action</option><option value="classic">Classic</option></select>
+</div>
+<div class="grid" id="gameGrid">
+  <article class="card" data-category="classic" data-name="tic tac toe"><div class="emoji">⭕</div><div class="tag">CLASSIC</div><h3>Tic Tac Toe</h3><p>दो खिलाड़ियों का मज़ेदार X और O गेम।</p><button class="btn" onclick="openGame('tic')">Play Now</button></article>
+  <article class="card" data-category="puzzle" data-name="memory match"><div class="emoji">🧠</div><div class="tag">PUZZLE</div><h3>Memory Match</h3><p>एक जैसे इमोजी कार्ड ढूँढकर अपनी याददाश्त जाँचें।</p><button class="btn" onclick="openGame('memory')">Play Now</button></article>
+  <article class="card" data-category="classic" data-name="rock paper scissors"><div class="emoji">✊</div><div class="tag">CLASSIC</div><h3>Rock Paper Scissors</h3><p>कंप्यूटर को चुनौती दें और जीतने की कोशिश करें।</p><button class="btn" onclick="openGame('rps')">Play Now</button></article>
+  <article class="card" data-category="action" data-name="number challenge"><div class="emoji">🎯</div><div class="tag">CHALLENGE</div><h3>Number Challenge</h3><p>1 से 20 के बीच छिपी संख्या का अनुमान लगाएँ।</p><button class="btn" onclick="openGame('number')">Play Now</button></article>
+</div>
+<section class="gamebox" id="gamebox"><div id="gameContent"></div></section>
+<section id="about" class="section-head"><div><div class="eyebrow">About us</div><h2>Welcome to Game World</h2><p class="muted">यह वेबसाइट मुफ्त ब्राउज़र गेम खेलने के लिए बनाई गई है। नए गेम समय-समय पर जोड़े जा सकते हैं।</p></div></section>
 </main>
-<footer>© <span id="year"></span> GAME WORLD · Made for fun 🎮</footer>
+<footer>© <span id="year"></span> GAME WORLD • Made for gamers 💜</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-let category='All';
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filterGames()}));
 document.getElementById('search').addEventListener('input',filterGames);
-function filterGames(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=(category==='All'||c.dataset.cat===category)&&c.dataset.name.toLowerCase().includes(q)?'flex':'none'})}
-const box=document.getElementById('gamebox'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle');
-function openGame(which){box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'start'});if(which==='tic')tic();if(which==='memory')memory();if(which==='reaction')reaction();if(which==='guess')guess()}
-function closeGame(){box.classList.remove('show');area.innerHTML=''}
-function tic(){title.textContent='⭕ Tic Tac Toe';let board=Array(9).fill(''),turn='X',done=false;area.innerHTML='<div class="status" id="st">X की बारी</div><div class="board" id="bd"></div><p><button class="primary" id="reset">फिर से खेलें</button></p>';const draw=()=>{document.getElementById('bd').innerHTML=board.map((v,i)=>`<button class="cell" data-i="${i}">${v}</button>`).join('');document.getElementById('bd').querySelectorAll('button').forEach(b=>b.onclick=()=>move(+b.dataset.i))};function move(i){if(done||board[i])return;board[i]=turn;let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let win=wins.some(w=>w.every(k=>board[k]===turn));if(win){done=true;document.getElementById('st').textContent=turn+' जीत गया! 🎉'}else if(board.every(Boolean)){done=true;document.getElementById('st').textContent='मैच ड्रॉ!'}else{turn=turn==='X'?'O':'X';document.getElementById('st').textContent=turn+' की बारी'}draw()}document.getElementById('reset').onclick=()=>{board=Array(9).fill('');turn='X';done=false;document.getElementById('st').textContent='X की बारी';draw()};draw()}
-function memory(){title.textContent='🧠 Memory Match';let vals=['🍎','🚀','🐱','⚽','🌟','🍕','🎵','🐼'];let cards=[...vals,...vals].sort(()=>Math.random()-.5),open=[],matched=[],moves=0;area.innerHTML='<p class="status" id="ms">जोड़े खोजें · चालें: 0</p><div class="memory" id="mb"></div><p><button class="primary" id="mr">नया गेम</button></p>';function draw(){document.getElementById('mb').innerHTML=cards.map((v,i)=>`<button class="mem" data-i="${i}">${matched.includes(i)||open.includes(i)?v:'?'}</button>`).join('');document.querySelectorAll('.mem').forEach(b=>b.onclick=()=>pick(+b.dataset.i))}function pick(i){if(open.length===2||open.includes(i)||matched.includes(i))return;open.push(i);draw();if(open.length===2){moves++;document.getElementById('ms').textContent='जोड़े खोजें · चालें: '+moves;if(cards[open[0]]===cards[open[1]]){matched.push(...open);open=[];draw();if(matched.length===cards.length)document.getElementById('ms').textContent='शानदार! आपने '+moves+' चालों में जीत लिया 🎉'}else setTimeout(()=>{open=[];draw()},750)}}document.getElementById('mr').onclick=memory;draw()}
-let reactionTimer=null;
-function reaction(){title.textContent='⚡ Reaction Test';area.innerHTML='<p class="status" id="rs">शुरू करें, फिर हरे रंग का इंतजार करें।</p><button class="actionbtn" id="rb" style="min-width:210px;min-height:100px">START</button>';let state='idle',start=0;const b=document.getElementById('rb'),s=document.getElementById('rs');b.onclick=()=>{if(state==='idle'||state==='done'){state='wait';b.textContent='रुको...';b.style.background='#a33';s.textContent='हरा होने तक क्लिक न करें!';reactionTimer=setTimeout(()=>{state='go';start=performance.now();b.textContent='अब क्लिक करें!';b.style.background='#16834b'},1200+Math.random()*2500)}else if(state==='wait'){clearTimeout(reactionTimer);state='done';b.textContent='बहुत जल्दी! फिर कोशिश करें';b.style.background='#26385c';s.textContent='हरा होने से पहले क्लिक किया।'}else if(state==='go'){let t=Math.round(performance.now()-start);state='done';b.textContent='फिर कोशिश करें';b.style.background='#26385c';s.textContent='आपका समय: '+t+' ms'}}}
-function guess(){title.textContent='🔢 Number Guess';let target=Math.floor(Math.random()*100)+1,tries=0;area.innerHTML='<p>मैंने 1 से 100 के बीच एक संख्या चुनी है।</p><input type="number" id="gi" min="1" max="100" placeholder="1–100"><button class="primary" id="gb" style="margin-left:8px">जाँचें</button><p class="status" id="gs">अपना अनुमान लिखें।</p><button class="actionbtn" id="gn">नया नंबर</button>';function fresh(){target=Math.floor(Math.random()*100)+1;tries=0;document.getElementById('gs').textContent='नया नंबर चुन लिया गया!';document.getElementById('gi').value=''}document.getElementById('gn').onclick=fresh;document.getElementById('gb').onclick=()=>{let n=+document.getElementById('gi').value;if(n<1||n>100||!Number.isInteger(n)){document.getElementById('gs').textContent='1 से 100 के बीच पूरा नंबर लिखें।';return}tries++;document.getElementById('gs').textContent=n===target?'सही जवाब! 🎉 प्रयास: '+tries:n<target?'थोड़ा बड़ा नंबर सोचें।':'थोड़ा छोटा नंबर सोचें।'}}
+document.getElementById('category').addEventListener('change',filterGames);
+function filterGames(){const q=document.getElementById('search').value.toLowerCase(),c=document.getElementById('category').value;document.querySelectorAll('.card').forEach(card=>{card.style.display=(card.dataset.name.includes(q)&&(c==='all'||card.dataset.category===c))?'flex':'none'})}
+const box=document.getElementById('gamebox'),content=document.getElementById('gameContent');
+function openGame(type){box.classList.add('show');box.scrollIntoView({behavior:'smooth',block:'start'});
+ if(type==='tic')ticGame();if(type==='memory')memoryGame();if(type==='rps')rpsGame();if(type==='number')numberGame();}
+function ticGame(){content.innerHTML=`<h2>⭕ Tic Tac Toe</h2><div class="status" id="st">X की बारी</div><div class="gamearea"><div class="board" id="board"></div><button class="action" onclick="ticGame()">Restart</button></div>`;
+ let cells=Array(9).fill(''),turn='X',done=false;const b=document.getElementById('board');
+ cells.forEach((_,i)=>{let x=document.createElement('button');x.className='cell';x.onclick=()=>{if(cells[i]||done)return;cells[i]=turn;x.textContent=turn;if(win(cells,turn)){document.getElementById('st').textContent=turn+' जीत गया! 🎉';done=true}else if(cells.every(Boolean)){document.getElementById('st').textContent='मैच ड्रॉ!';done=true}else{turn=turn==='X'?'O':'X';document.getElementById('st').textContent=turn+' की बारी'}};b.appendChild(x)});
+}
+function win(a,p){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(line=>line.every(i=>a[i]===p))}
+function memoryGame(){content.innerHTML=`<h2>🧠 Memory Match</h2><div class="status" id="ms">दो समान कार्ड खोजें</div><div class="gamearea"><div class="memory" id="mem"></div><button class="action" onclick="memoryGame()">Restart</button></div>`;
+ let vals=['🍎','🚀','🐱','⚽','🌟','🍕','🎧','🐼', '🍎','🚀','🐱','⚽','🌟','🍕','🎧','🐼'].sort(()=>Math.random()-.5),first=null,lock=false,matched=0;const m=document.getElementById('mem');
+ vals.forEach(v=>{let b=document.createElement('button');b.textContent='❔';b.onclick=()=>{if(lock||b.dataset.done||b===first)return;b.textContent=v;if(!first){first=b}else{if(first.textContent===v){first.dataset.done=b.dataset.done='1';matched+=2;first=null;if(matched===16)document.getElementById('ms').textContent='आप जीत गए! 🎉'}else{lock=true;let old=first;first=null;setTimeout(()=>{old.textContent=b.textContent='❔';lock=false},700)}}};m.appendChild(b)});
+}
+function rpsGame(){content.innerHTML=`<h2>✊ Rock Paper Scissors</h2><div class="status" id="rs">अपना विकल्प चुनें</div><div class="gamearea">${['✊ Rock','✋ Paper','✌️ Scissors'].map((v,i)=>`<button class="action" onclick="rps(${i})">${v}</button>`).join('')}</div>`}
+function rps(n){let c=Math.floor(Math.random()*3),names=['Rock','Paper','Scissors'];let result=n===c?'बराबरी!':(n-c+3)%3===1?'आप जीत गए! 🎉':'कंप्यूटर जीत गया!';document.getElementById('rs').textContent=`आप: ${names[n]} | कंप्यूटर: ${names[c]} — ${result}`}
+function numberGame(){let target=Math.floor(Math.random()*20)+1,tries=0;content.innerHTML=`<h2>🎯 Number Challenge</h2><p class="muted">1 से 20 के बीच संख्या चुनें।</p><div class="gamearea"><input id="guess" class="search" style="max-width:180px" type="number" min="1" max="20" placeholder="आपका अनुमान"><button class="action" onclick="checkGuess()">Check</button><div class="status" id="ns">शुभकामनाएँ!</div><button class="action" onclick="numberGame()">New Game</button></div>`;window.secretNumber=target;window.guessTries=0}
+function checkGuess(){let v=Number(document.getElementById('guess').value),s=document.getElementById('ns');if(v<1||v>20){s.textContent='1 से 20 के बीच संख्या लिखें।';return}window.guessTries++;s.textContent=v===window.secretNumber?`सही जवाब! 🎉 कोशिशें: ${window.guessTries}`:v<window.secretNumber?'थोड़ा बड़ा नंबर चुनें ⬆️':'थोड़ा छोटा नंबर चुनें ⬇️'}
 </script>
-</body>
-</html>
+</body></html>
