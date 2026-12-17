@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1c">
+<title>GAME WORLD – Ludo</title>
+<style>
+:root{--bg:#090d1c;--panel:#121a30;--muted:#9aa8c7;--white:#f4f7ff;--red:#ff5268;--green:#29d39a;--yellow:#ffd34e;--blue:#55a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#263765 0,#10182d 38%,var(--bg) 75%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:20px 16px 8px;text-align:center}header .logo{font-size:clamp(25px,6vw,40px);font-weight:1000;letter-spacing:2px;background:linear-gradient(90deg,#55a7ff,#b68aff,#ff6684);color:transparent;background-clip:text}header p{margin:5px 0;color:var(--muted);font-size:14px}
+main{width:min(100%,850px);margin:auto;padding:12px 14px 30px}.panel{background:linear-gradient(145deg,rgba(23,34,61,.96),rgba(13,21,40,.96));border:1px solid #29395f;border-radius:20px;padding:14px;box-shadow:0 15px 40px #0005}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}.turn{font-weight:800;font-size:17px}.pill{font-size:12px;color:#c6d4f5;background:#263657;padding:7px 11px;border-radius:99px}
+.gamewrap{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;align-items:start}
+.boardbox{background:#0b1224;border-radius:16px;padding:8px;border:1px solid #2b3a5d}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:10px}.dice{height:82px;border-radius:18px;background:#f4f6ff;color:#141b30;display:grid;place-items:center;font-size:50px;font-weight:900;box-shadow:inset 0 -5px 0 #c9d0e3}
+button,select{font:inherit;border:0;border-radius:13px;padding:12px 14px;font-weight:800;cursor:pointer}
+.primary{background:linear-gradient(100deg,#6b8cff,#9c6bff);color:white;box-shadow:0 7px 18px #6b8cff44}.secondary{background:#263657;color:#eaf0ff}.primary:disabled{opacity:.45;cursor:not-allowed}
+.help{font-size:13px;line-height:1.55;color:#c2cde5;background:#0d162b;padding:12px;border-radius:13px}.players{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.player{padding:9px 10px;border-radius:12px;background:#202d4b;border:1px solid transparent;font-size:12px;color:#e8efff}.player.active{border-color:#fff;box-shadow:0 0 0 2px #ffffff22}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.setup{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.setup label{font-size:13px;color:#c5d1eb}.setup select{background:#202d4b;color:white;border:1px solid #34476e;padding:9px}
+.status{min-height:42px;color:#d7e1fa;font-size:13px;line-height:1.45;padding:9px 11px;background:#0d162b;border-radius:12px}
+footer{text-align:center;color:#7585a9;font-size:11px;padding:16px}
+@media(max-width:650px){.gamewrap{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.dice{grid-row:span 2;height:100%}.help{grid-column:1/-1}.players{grid-column:1/-1;margin:0}.status{grid-column:1/-1}.boardbox{padding:5px}}
+</style></head>
+<body>
+<header><div class="logo">🎮 GAME WORLD</div><p>Play • Enjoy • Challenge Your Friends</p></header>
+<main>
+<section class="panel">
+ <div class="topbar"><div class="turn" id="turnTitle">🔴 लाल खिलाड़ी की बारी</div><span class="pill">LOCAL MULTIPLAYER · 2–4 PLAYERS</span></div>
+ <div class="setup"><label for="count">खिलाड़ी चुनें:</label><select id="count"><option value="2">2 खिलाड़ी</option><option value="3">3 खिलाड़ी</option><option value="4" selected>4 खिलाड़ी</option></select><button class="secondary" id="newGame">नया गेम</button></div>
+ <div class="gamewrap">
+  <div class="boardbox"><canvas id="board" width="600" height="600" aria-label="Ludo board"></canvas></div>
+  <div class="side">
+   <div class="dice" id="dice">⚀</div><button class="primary" id="roll">🎲 पासा फेंको</button>
+   <div class="players" id="players"></div>
+   <div class="status" id="status">पासा फेंकें। गोटी बाहर निकालने के लिए 6 चाहिए।</div>
+   <div class="help"><b>कैसे खेलें?</b><br>1. पासा फेंकें।<br>2. चलने वाली गोटी पर टैप करें।<br>3. 6 आने पर गोटी घर से बाहर आएगी।<br>4. सभी 4 गोटियाँ घर पहुँचाने वाला जीतेगा।<br><br>यह एक ही डिवाइस पर बारी-बारी खेलने वाला गेम है।</div>
+  </div>
+ </div>
+</section>
+<footer>GAME WORLD · Ludo Edition</footer>
+</main>
+<script>
+const canvas=document.getElementById('board'),ctx=canvas.getContext('2d');
+const colors=['#f0445b','#28c991','#ffca3d','#4c9cff'];
+const names=['लाल','हरा','पीला','नीला'];
+const starts=[0,13,26,39];
+const activeColors=[0,2,1,3];
+const path=[
+[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
+[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],
+[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+[7,0],[6,0]
+];
+// Reorder to 52 path, starting cell red entry at [6,1].
+const lanes={
+0:[[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]],
+1:[[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]],
+2:[[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]],
+3:[[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]]
+};
+const homes=[[[1,1],[1,4],[4,1],[4,4]],[[1,10],[1,13],[4,10],[4,13]],[[10,10],[10,13],[13,10],[13,13]],[[10,1],[10,4],[13,1],[13,4]]];
+let players=[],turn=0,rolled=null,legal=[],finished=false,hitTargets=[];
+function init(){
+ const n=+document.getElementById('count').value;
+ players=Array.from({length:n},(_,i)=>({color:activeColors[i],tokens:[-1,-1,-1,-1]}));
+ turn=0;rolled=null;legal=[];finished=false;document.getElementById('dice').textContent='⚀';
+ document.getElementById('status').textContent='पासा फेंकें। गोटी बाहर निकालने के लिए 6 चाहिए।';
+ renderPlayers();draw();updateTurn();
+}
+function posFor(p,t){
+ const c=p.color,step=p.tokens[t];
+ if(step<0){const h=homes[c][t];return [(h[1]*40+20),(h[0]*40+20),'home'];}
+ if(step>=57)return [300,300,'done'];
+ if(step>=51){const l=lanes[c][step-51];return [(l[1]*40+20),(l[0]*40+20),'lane'];}
+ const idx=(starts[c]+step)%52,cell=path[idx];return [(cell[1]*40+20),(cell[0]*40+20),'track'];
+}
+function drawCell(x,y,color){ctx.fillStyle=color;ctx.fillRect(x*40+1,y*40+1,38,38);ctx.strokeStyle='#17233d';ctx.lineWidth=1;ctx.strokeRect(x*40+1,y*40+1,38,38);}
+function draw(){
+ ctx.clearRect(0,0,600,600);ctx.fillStyle='#f1f3fb';ctx.fillRect(0,0,600,600);
+ // Four home quadrants
+ const quads=[['#f0445b',0,0],['#28c991',9,0],['#ffca3d',9,9],['#4c9cff',0,9]];
+ quads.forEach(([c,x,y])=>{ctx.fillStyle=c;ctx.fillRect(x*40,y*40,240,240);ctx.fillStyle='#fff';ctx.fillRect(x*40+40,y*40+40,160,160);ctx.fillStyle='#dfe5f2';ctx.fillRect(x*40+54,y*40+54,132,132);});
+ // Track
+ path.forEach(([r,c],i)=>{drawCell(c,r,'#fff');});
+ // colored home lanes
+ Object.entries(lanes).forEach(([k,cells])=>cells.forEach(([r,c],i)=>drawCell(c,r,colors[k])));
+ // center triangles
+ ctx.fillStyle=colors[0];ctx.beginPath();ctx.moveTo(240,240);ctx.lineTo(360,240);ctx.lineTo(300,300);ctx.fill();
+ ctx.fillStyle=colors[1];ctx.beginPath();ctx.moveTo(360,240);ctx.lineTo(360,360);ctx.lineTo(300,300);ctx.fill();
+ ctx.fillStyle=colors[2];ctx.beginPath();ctx.moveTo(360,360);ctx.lineTo(240,360);ctx.lineTo(300,300);ctx.fill();
+ ctx.fillStyle=colors[3];ctx.beginPath();ctx.moveTo(240,360);ctx.lineTo(240,240);ctx.lineTo(300,300);ctx.fill();
+ // start markers
+ starts.forEach((s,c)=>{const [r,col]=path[s];ctx.fillStyle=colors[c];ctx.beginPath();ctx.arc(col*40+20,r*40+20,8,0,Math.PI*2);ctx.fill();});
+ // tokens
+ hitTargets=[];
+ players.forEach((p,pi)=>p.tokens.forEach((step,ti)=>{
+  const [x,y,type]=posFor(p,ti);let ox=0,oy=0;
+  const same=players.flatMap((q,qi)=>q.tokens.map((v,vi)=>({q,qi,vi,v}))).filter(o=>o.v===step&&step>=0&&step<51&&posFor(players[o.qi],o.vi).slice(0,2).join()==[x,y].join());
+  const rank=same.findIndex(o=>o.qi===pi&&o.vi===ti);if(rank>0){ox=((rank%2)*13)-6;oy=(Math.floor(rank/2)*13)-6;}
+  ctx.beginPath();ctx.arc(x+ox,y+oy,13,0,Math.PI*2);ctx.fillStyle=colors[p.color];ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=legal.includes(ti)&&pi===turn?'#fff':'#18223b';ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(ti+1),x+ox,y+oy);
+  hitTargets.push({x:x+ox,y:y+oy,pi,ti});
+ }));
+}
+function updateTurn(){const p=players[turn];document.getElementById('turnTitle').textContent=''+['🔴','🟢','🟡','🔵'][p.color]+' '+names[p.color]+' खिलाड़ी की बारी';document.getElementById('roll').disabled=rolled!==null||finished;}
+function renderPlayers(){const el=document.getElementById('players');el.innerHTML='';players.forEach((p,i)=>{const d=document.createElement('div');d.className='player'+(i===turn?' active':'');d.innerHTML=`<span class="dot" style="background:${colors[p.color]}"></span>${names[p.color]} · ${p.tokens.filter(x=>x===57).length}/4`;el.appendChild(d);});}
+function nextTurn(extra=false){if(!extra)turn=(turn+1)%players.length;rolled=null;legal=[];renderPlayers();updateTurn();draw();}
+document.getElementById('roll').onclick=()=>{
+ if(rolled!==null||finished)return;
+ rolled=1+Math.floor(Math.random()*6);document.getElementById('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][rolled];
+ const p=players[turn];legal=p.tokens.map((s,i)=>(s===-1&&rolled===6)||(s>=0&&s<57&&s+rolled<=57)?i:-1).filter(i=>i>=0);
+ if(!legal.length){document.getElementById('status').textContent=rolled===6?'कोई गोटी नहीं चल सकती। फिर से पासा फेंकें।':'कोई चाल नहीं है। अगली बारी।';setTimeout(()=>nextTurn(rolled===6),750);}
+ else document.getElementById('status').textContent='अब चमकती हुई गोटी चुनें।';
+ updateTurn();draw();
+};
+canvas.addEventListener('click',e=>{
+ if(rolled===null||finished)return;const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*600/rect.width,y=(e.clientY-rect.top)*600/rect.height;
+ const target=hitTargets.slice().reverse().find(t=>Math.hypot(t.x-x,t.y-y)<22&&t.pi===turn&&legal.includes(t.ti));if(!target)return;
+ const p=players[turn],ti=target.ti;p.tokens[ti]=p.tokens[ti]===-1?0:p.tokens[ti]+rolled;
+ // capture opponent tokens on non-safe squares
+ const [tx,ty]=posFor(p,ti);const safe=[0,8,13,21,26,34,39,47].map(i=>path[i].map(v=>v*40+20).join(','));
+ if(!safe.includes([ty,tx].join(',')))players.forEach((op,oi)=>{if(oi!==turn)op.tokens=op.tokens.map((s,j)=>{if(s>=0&&s<51){const [ox,oy]=posFor(op,j);if(Math.hypot(ox-tx,oy-ty)<2)return -1;}return s;});});
+ const won=p.tokens.every(s=>s===57);if(won){finished=true;document.getElementById('status').textContent='🎉 '+names[p.color]+' खिलाड़ी जीत गया! नया गेम शुरू करें।';document.getElementById('roll').disabled=true;draw();renderPlayers();return;}
+ const six=rolled===6;document.getElementById('status').textContent=six?'शानदार! 6 आया, एक और बारी।':'चाल पूरी हुई।';renderPlayers();nextTurn(six);
+});
+document.getElementById('newGame').onclick=init;document.getElementById('count').onchange=init;init();
+</script></body></html>
